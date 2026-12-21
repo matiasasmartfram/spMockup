@@ -1,0 +1,1016 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>Smartfran — Item Availability Logs (mockup)</title>
+<style>
+/* ============================================================================
+   Subset de Bootstrap 4.3 + estilos propios del BackOffice (pages.component.css,
+   styles.css). Replicado a mano para que el archivo sea 100% autocontenido.
+   ========================================================================= */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+     font-size:.9375rem;font-weight:400;line-height:1.5;color:#212529;background:#fff}
+h4,h5,h6{margin:0 0 .5rem;font-weight:500;line-height:1.2}
+h4{font-size:1.5rem}h5{font-size:1.25rem}h6{font-size:1rem}
+a{color:#007bff;text-decoration:none}
+label{display:inline-block;margin-bottom:.5rem}
+table{border-collapse:collapse}
+th{border:none!important}
+
+/* --- grid --- */
+.row{display:flex;flex-wrap:wrap;margin-right:-15px;margin-left:-15px}
+.col-1,.col-2,.col-3,.col-12{position:relative;width:100%;padding-right:15px;padding-left:15px}
+.col-1{flex:0 0 8.333333%;max-width:8.333333%}
+.col-2{flex:0 0 16.666667%;max-width:16.666667%}
+.col-3{flex:0 0 25%;max-width:25%}
+.col-12{flex:0 0 100%;max-width:100%}
+@media(max-width:991px){.col-2,.col-3{flex:0 0 33.333%;max-width:33.333%}}
+@media(max-width:575px){.col-2,.col-3{flex:0 0 50%;max-width:50%}}
+.container-fluid{width:100%;padding:0 15px;margin:0 auto}
+.d-flex{display:flex}.d-block{display:block}.d-none{display:none}
+.justify-content-between{justify-content:space-between}
+.justify-content-start{justify-content:flex-start}
+.align-items-center{align-items:center}
+.flex-wrap{flex-wrap:wrap}
+.text-center{text-align:center}.text-left{text-align:left}.text-right{text-align:right}
+.m-0{margin:0}.mb-2{margin-bottom:.5rem}.mb-5{margin-bottom:3rem}.mt-2{margin-top:.5rem}
+.ml-3{margin-left:1rem}.mr-2{margin-right:.5rem}.my-3{margin:1rem 0}
+.p-3{padding:1rem}.pt-3{padding-top:1rem}.pt-4{padding-top:1.5rem}.px-3{padding:0 1rem}
+.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-5{padding:3rem 0}.pl-2{padding-left:.5rem}
+.ps-4{padding-left:1.5rem}.pr-1{padding-right:.25rem}
+.w-100{width:100%}
+.gap-2{gap:.5rem}
+.small{font-size:80%}
+.text-white{color:#fff!important}.text-secondary{color:#6c757d!important}
+.text-primary{color:#007bff!important}.text-muted{color:#6c757d!important}
+.text-success{color:#28a745!important}.text-danger{color:#dc3545!important}
+.text-dark{color:#343a40!important}
+.text-truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bg-white{background:#fff!important}.bg-light{background:#f8f9fa!important}.bg-dark{background:#343a40!important}
+.rounded{border-radius:.25rem}
+.shadow-lg{box-shadow:0 1rem 3rem rgba(0,0,0,.175)}
+.border-bottom{border-bottom:1px solid #dee2e6}
+.border-secondary{border-color:#6c757d!important}
+
+/* --- form controls --- */
+.form-control{display:block;width:100%;padding:.375rem .75rem;font-size:1rem;line-height:1.5;color:#495057;
+  background:#fff;border:1px solid #ced4da;border-radius:.25rem}
+.form-control-sm{padding:.25rem .5rem;font-size:.875rem;line-height:1.5;border-radius:.2rem;height:calc(1.5em + .5rem + 2px)}
+select.form-control-sm{height:calc(1.5em + .5rem + 2px)}
+.form-control:focus{outline:0;border-color:#80bdff;box-shadow:0 0 0 .2rem rgba(0,123,255,.25)}
+.form-check{position:relative;display:block;padding-left:1.25rem}
+.form-check-input{position:absolute;margin-top:.3rem;margin-left:-1.25rem}
+.form-check-label{margin-bottom:0}
+
+/* --- buttons --- */
+.btn{display:inline-block;font-weight:400;text-align:center;vertical-align:middle;cursor:pointer;
+  padding:.375rem .75rem;font-size:1rem;line-height:1.5;border-radius:.25rem;border:1px solid transparent;
+  background:transparent;color:#212529}
+.btn-primary{color:#fff;background:#007bff;border-color:#007bff}
+.btn-primary:hover{background:#0069d9}
+.btn-secondary{color:#fff;background:#6c757d;border-color:#6c757d}
+.btn-secondary:hover{background:#5a6268}
+.btn-success{color:#fff;background:#28a745;border-color:#28a745}
+.btn-info{color:#fff;background:#17a2b8;border-color:#17a2b8}
+.btn.border{border:1px solid #ced4da}
+.rounded-circle{border-radius:50%;width:38px;height:38px;padding:0}
+.btn:disabled{opacity:.65;cursor:not-allowed}
+
+/* --- badges --- */
+.badge{display:inline-block;padding:.25em .4em;font-size:75%;font-weight:700;line-height:1;
+  text-align:center;white-space:nowrap;vertical-align:baseline;border-radius:.25rem}
+.badge-success{color:#fff;background:#28a745}
+.badge-danger{color:#fff;background:#dc3545}
+.badge-warning{color:#212529;background:#ffc107}
+.badge-secondary{color:#fff;background:#6c757d}
+.badge-info{color:#fff;background:#17a2b8}
+.badge-dark{color:#fff;background:#343a40}
+.badge-light{color:#212529;background:#f8f9fa;border:1px solid #dee2e6}
+
+/* --- tables --- */
+.table{width:100%;margin-bottom:1rem;color:#212529}
+.table th,.table td{padding:.75rem;vertical-align:middle;border-top:1px solid #dee2e6}
+.table thead th{vertical-align:bottom;border-bottom:2px solid #dee2e6}
+.table-hover tbody tr:hover{background:rgba(0,0,0,.075)}
+.table-responsive{display:block;width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.table.bg-dark td,.table.bg-dark th{border-color:#454d55}
+
+/* --- dropdown (filtro de plataformas, igual que openclosedlogs) --- */
+.dropdown{position:relative}
+.dropdown-toggle::after{display:inline-block;margin-left:.255em;vertical-align:.255em;content:"";
+  border-top:.3em solid;border-right:.3em solid transparent;border-bottom:0;border-left:.3em solid transparent}
+.dropdown-menu{display:none;position:absolute;top:100%;left:0;z-index:1000;min-width:10rem;
+  padding:.5rem 0;margin:.125rem 0 0;font-size:1rem;color:#212529;background:#fff;
+  border:1px solid rgba(0,0,0,.15);border-radius:.25rem}
+.dropdown-menu.show{display:block}
+.dropdown-menu-right{right:0;left:auto}
+
+/* ====================== layout propio del BackOffice ====================== */
+.wrapper{display:flex;width:100%;align-items:stretch;overflow-x:hidden}
+#sidebar{min-width:182px;max-width:182px;background:#fff;color:#000;transition:all .3s;
+  border-right:1px solid lightgray;position:relative}
+#sidebar>div{position:fixed;width:182px}
+#navbar{height:70px;position:relative}
+#navbar>div{background:#fff;height:70px;border-bottom:1px solid lightgray;left:182px;right:0;
+  transition:all .3s;z-index:1;min-width:360px}
+#sidebar-menu{margin:5px}
+#sidebar-menu ul{padding-left:10px;margin:0 0 1rem}
+#sidebar-menu ul li{list-style:none;padding:2px 0}
+#sidebar-menu ul a{text-decoration:none;color:#000;cursor:pointer}
+#sidebar-menu h6{margin-top:.75rem;color:#555}
+.link-active{font-weight:700}
+#sidebar .sidebar-header{padding:16px;background:#fff}
+#content{width:100%;min-height:100vh;transition:all .3s}
+.hide-sidebar{margin-left:-182px}
+.expand-navbar{left:0!important}
+#logo{width:149px;height:149px;position:relative;display:flex;align-items:center;justify-content:center;
+  border:1px dashed #d0d0d0;border-radius:6px;color:#0a3d91;font-weight:700;letter-spacing:1px;
+  background:#f7f9fc;font-size:18px}
+#logo strong{position:absolute;bottom:2px;right:4px;color:blue;font-size:smaller;letter-spacing:0}
+
+/* --- iconos (reemplazo de FontAwesome, sin CDN) --- */
+.fa{display:inline-block;font-style:normal;font-weight:400;line-height:1}
+.fa-caret-right::before{content:"\25B8"}
+.fa-caret-down::before{content:"\25BE"}
+.fa-search::before{content:"\1F50D"}
+.fa-eraser::before{content:"\232B"}
+.fa-bars::before{content:"\2630"}
+.fa-exclamation-circle::before{content:"\24D8"}
+.fa-spinner::before{content:"\25CC"}
+.fa-copy::before{content:"\29C9"}
+.fa-spin{animation:fa-spin 1.5s infinite linear;display:inline-block}
+@keyframes fa-spin{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+
+/* --- paginador (replica de app-pagination) --- */
+.pagination{display:flex;padding-left:0;list-style:none;border-radius:.25rem;justify-content:center;margin:.5rem 0}
+.page-item .page-link{position:relative;display:block;padding:.4rem .7rem;margin-left:-1px;line-height:1.25;
+  color:#007bff;background:#fff;border:1px solid #dee2e6;cursor:pointer}
+.page-item.active .page-link{z-index:1;color:#fff;background:#007bff;border-color:#007bff}
+.page-item.disabled .page-link{color:#6c757d;pointer-events:none;background:#fff;border-color:#dee2e6}
+
+/* ================= específico de esta pantalla ================= */
+/* grilla compacta: filas finas, sin alto extra */
+#tbody td,.table thead th{padding:.3rem .5rem}
+.row-master{cursor:pointer}
+.row-master td{border-top:1px solid #454d55;line-height:1.3}
+.row-detail-head td{background:#e9ecef!important;color:#495057!important;font-weight:700;
+  font-size:74%;text-transform:uppercase;letter-spacing:.3px;padding:.2rem .5rem!important}
+.row-detail td{background:#f8f9fa;color:#007bff;padding:.22rem .5rem!important;font-size:80%;
+  border-top:1px solid #e3e6ea;line-height:1.3}
+.row-detail.err td{background:#fff5f5}
+.row-detail.ghost td{background:#fffdf0}
+.cell-plats{white-space:nowrap}
+.chip{display:inline-block;padding:.1em .4em;border-radius:.25rem;font-size:70%;font-weight:700;
+  margin:0 2px 0 0;white-space:nowrap;vertical-align:middle}
+.results-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.35rem}
+.chip-pg{background:#ffe0b2;color:#8a4b00}      /* PediGrido */
+.chip-py{background:#ffcdd2;color:#9c1f2b}      /* PedidosYa */
+.chip-unk{background:#e0e0e0;color:#424242}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:88%}
+.req-id{cursor:copy}
+.req-id:hover{text-decoration:underline dotted}
+.derived{border-bottom:1px dotted #adb5bd}
+.legend{font-size:80%;color:#6c757d}
+.legend b{color:#343a40}
+.alert{padding:.6rem .9rem;border-radius:.25rem;font-size:85%;margin:.5rem 0}
+.alert-warning{background:#fff3cd;color:#856404;border:1px solid #ffeeba}
+.alert-danger{background:#f8d7da;color:#721c24;border:1px solid #f5c6cb}
+.alert-secondary{background:#e2e3e5;color:#383d41;border:1px solid #d6d8db}
+.alert-info{background:#d1ecf1;color:#0c5460;border:1px solid #bee5eb}
+.nowrap{white-space:nowrap}
+.toast{position:fixed;bottom:20px;right:20px;background:#343a40;color:#fff;padding:.5rem .9rem;
+  border-radius:.25rem;font-size:85%;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9999}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+  <!-- ======================== SIDEBAR ======================== -->
+  <nav id="sidebar">
+    <div>
+      <div class="sidebar-header">
+        <div id="logo">SMARTFRAN<strong>V3.21.0</strong></div>
+      </div>
+      <div class="px-3">
+        <div id="sidebar-menu">
+          <div>
+            <h6>Gestión</h6>
+            <ul>
+              <li><a>Sucursales</a></li>
+              <li><a>Plataformas</a></li>
+              <li><a>Usuarios</a></li>
+            </ul>
+          </div>
+          <div>
+            <h6>Monitorización</h6>
+            <ul>
+              <li><a>DeadLetter</a></li>
+              <li><a>Latencias</a></li>
+              <li><a>Open/Closed Logs</a></li>
+              <li><a class="link-active">Item Availability Logs</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ======================== CONTENIDO ======================== -->
+  <div id="content" style="min-width:360px;">
+    <nav id="navbar">
+      <div class="d-flex justify-content-between align-items-center px-3">
+        <div class="d-flex align-items-center">
+          <button type="button" class="btn btn-info rounded-circle"><i class="fa fa-bars"></i></button>
+          <h5 class="m-0 ml-3">Item Availability Logs</h5>
+        </div>
+        <div><a class="btn">Hola Matías!</a></div>
+      </div>
+    </nav>
+
+    <div class="container-fluid my-3">
+
+      <!-- ---------------------- FILTROS ---------------------- -->
+      <div class="shadow-lg p-3 mb-5 bg-white rounded">
+        <h4>Item Availability Logs</h4>
+        <h5 class="text-secondary">Trazabilidad de prendido / apagado de ítems por plataforma</h5>
+
+        <div class="row pt-4">
+          <div class="col-2">
+            <label for="dateFrom">Desde:</label>
+            <input class="form-control form-control-sm" id="dateFrom" type="date">
+          </div>
+          <div class="col-2">
+            <label for="dateTo">Hasta:</label>
+            <input class="form-control form-control-sm" id="dateTo" type="date">
+          </div>
+          <div class="col-2">
+            <label>Sucursal:</label>
+            <input class="form-control form-control-sm" id="fBranch" type="text" placeholder="N° Sucursal">
+          </div>
+          <div class="col-2">
+            <label>Plataforma:</label>
+            <div class="dropdown">
+              <button class="btn border dropdown-toggle d-flex justify-content-between align-items-center w-100 form-control-sm py-1"
+                      type="button" id="ddPlatBtn">
+                <span class="text-truncate" id="ddPlatLabel">Todas las Plataformas</span>
+              </button>
+              <div class="dropdown-menu dropdown-menu-right p-3" id="ddPlatMenu" style="max-height:250px;overflow-y:auto;">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="pAll" checked>
+                  <label class="form-check-label" for="pAll"><b>Todas las Plataformas</b></label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input fplat" type="checkbox" id="p7" value="7" checked>
+                  <label class="form-check-label" for="p7">PediGrido</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input fplat" type="checkbox" id="p1" value="1" checked>
+                  <label class="form-check-label" for="p1">PedidosYa</label>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-2">
+            <label>Operación:</label>
+            <select class="form-control form-control-sm" id="fOperation">
+              <option value="">Todas</option>
+              <option value="UPDATE">UPDATE — cambio puntual</option>
+              <option value="SYNC">SYNC — sincronización total</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row pt-3">
+          <div class="col-2">
+            <label>Estado de la transacción:</label>
+            <select class="form-control form-control-sm" id="fState">
+              <option value="">Todos</option>
+              <option value="SUCCESS">Exitosa</option>
+              <option value="PARTIAL_SUCCESS">Parcial</option>
+              <option value="FAILED">Fallida</option>
+              <option value="NO_EFFECT">Sin efecto (0 ítems)</option>
+              <option value="REJECTED">Rechazada (faltan datos)</option>
+              <option value="INTERNAL_ERROR">Error interno</option>
+              <option value="NO_RESPONSE">Sin respuesta</option>
+            </select>
+          </div>
+          <div class="col-2">
+            <label>Resultado por ítem:</label>
+            <select class="form-control form-control-sm" id="fItemResult">
+              <option value="">Todos</option>
+              <option value="false">Solo ítems con error</option>
+              <option value="true">Solo ítems OK</option>
+            </select>
+          </div>
+          <div class="col-2">
+            <label>Acción:</label>
+            <select class="form-control form-control-sm" id="fAction">
+              <option value="">Todas</option>
+              <option value="on">Prender (available = true)</option>
+              <option value="off">Apagar (available = false)</option>
+            </select>
+          </div>
+          <div class="col-2">
+            <label>SKU:</label>
+            <input class="form-control form-control-sm" id="fSku" type="text" placeholder="SKU del ítem">
+          </div>
+          <div class="col-2">
+            <label>RequestId:</label>
+            <input class="form-control form-control-sm" id="fRequestId" type="text" placeholder="Id de transacción">
+          </div>
+        </div>
+
+        <div class="row pt-4">
+          <div class="col-12 d-flex justify-content-start gap-2">
+            <button type="button" class="btn btn-primary mr-2" id="btnSearch"><i class="fa fa-search"></i> Buscar</button>
+            <button type="button" class="btn btn-secondary mr-2" id="btnClear"><i class="fa fa-eraser"></i> Limpiar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ---------------------- RESULTADOS ---------------------- -->
+      <div class="shadow-lg p-3 mb-5 bg-white rounded">
+        <div id="loading" class="text-center py-5 d-none">
+          <i class="fa fa-spinner fa-spin"></i>
+          <p class="mt-2">Cargando...</p>
+        </div>
+
+        <div id="results">
+          <div class="results-head">
+            <h5 class="m-0">Resultados</h5>
+            <span class="text-secondary"><b>Total:</b> <span id="total">0</span> transacciones</span>
+          </div>
+
+          <div id="pagerTop"></div>
+
+          <div class="table-responsive">
+            <table class="table bg-dark table-hover text-center">
+              <thead>
+                <tr>
+                  <th class="text-white" style="width:17%">Fecha/Hora</th>
+                  <th class="text-white" style="width:10%">Operación</th>
+                  <th class="text-white" style="width:9%">Sucursal</th>
+                  <th class="text-white" style="width:22%">Plataformas</th>
+                  <th class="text-white" style="width:11%">OK / Error</th>
+                  <th class="text-white" style="width:15%">Estado</th>
+                  <th class="text-white" style="width:16%">RequestId</th>
+                </tr>
+              </thead>
+              <tbody id="tbody"></tbody>
+            </table>
+          </div>
+
+          <div id="pagerBottom"></div>
+
+          <div class="legend pt-3">
+            <b>Cómo leer esta pantalla.</b>
+            Cada fila es <b>una transacción</b> (un documento de <span class="mono">itemavailabilitylogs</span>).
+            Al abrirla se despliega <b>una fila por ítem y por plataforma</b>, que es exactamente la
+            granularidad con la que el Concentrador registra el resultado (<span class="mono">response.results[]</span>).
+            Los valores con <span class="derived">subrayado punteado</span> no están guardados tal cual en el log:
+            se calculan a partir de <span class="mono">request</span> + <span class="mono">response</span>.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================================
+   MOCKUP — Item Availability Logs (BackOffice SmartPedidos)
+   ----------------------------------------------------------------------------
+   Fuente de los datos: rama `itemavility` del concentradorService
+     - api/src/models/itemAvailabilityLog.js
+     - api/src/controllers/itemAvailability.js
+   Los documentos de DATA son documentos REALES de la colección
+   `itemavailabilitylogs` (MongoDB STG), copiados tal cual salvo:
+     - las fechas se expresan como string ISO en vez de {$date:...}
+     - el documento d4f7b58f… se recorta a 12 ítems (el real trae 146 ítems /
+       238 filas de resultado); se deja la nota en el propio objeto.
+   NO se inventó ningún campo: todo lo que se muestra sale de estos documentos
+   o se deriva de ellos con las funciones `derive*` de más abajo.
+   ========================================================================= */
+
+/* --- catálogo de plataformas: internalCode -> nombre (colección `platforms`) --- */
+const PLATFORMS = { 7: 'PediGrido', 1: 'PedidosYa' };
+const PLATFORM_CSS = { 7: 'chip-pg', 1: 'chip-py' };
+
+/* ============================ DATOS DE EJEMPLO ============================ */
+const DATA = [
+
+/* 1) UPDATE masivo, PARTIAL_SUCCESS — el caso típico de producción.
+      Recorte representativo del doc real 6b23d8fd8d9a6283190ea88f
+      (146 ítems / 238 filas / 2 errores "El producto no existe"). */
+{
+  _id: '6b23d8fd8d9a6283190ea88f',
+  requestId: 'd4f7b58f-3dc1-4470-9c8f-1957ec226c64',
+  branchId: 18,
+  operation: 'UPDATE',
+  request: {
+    requestId: 'd4f7b58f-3dc1-4470-9c8f-1957ec226c64',
+    branchId: 18,
+    items: [
+      { sku:'677', name:'Alfajor Cookies and Cream x 6u.',        type:'ITEM', platforms:[{platformId:7,available:true}] },
+      { sku:'678', name:'Alfajor Cookies and Cream x Un.',        type:'ITEM', platforms:[{platformId:7,available:true}] },
+      { sku:'671', name:'Alfajor Secreto Cookies and Cream x 6',  type:'ITEM', platforms:[{platformId:7,available:true},{platformId:1,available:true}] },
+      { sku:'672', name:'Alfajor Secreto Cookies and Cream x Un.',type:'ITEM', platforms:[{platformId:7,available:true},{platformId:1,available:true}] },
+      { sku:'761', name:'Bombon Choco Avellanadas Caja x 8 Un.',  type:'ITEM', platforms:[{platformId:7,available:true},{platformId:1,available:true}] },
+      { sku:'762', name:'Bombon Choco Avellanadas x Unidad',      type:'ITEM', platforms:[{platformId:7,available:true},{platformId:1,available:true}] },
+      { sku:'1',   name:'Bombon Crocante en Caja x 8 Un.',        type:'ITEM', platforms:[{platformId:7,available:true},{platformId:1,available:true}] },
+      { sku:'2',   name:'Bombon Crocante x Unidad',               type:'ITEM', platforms:[{platformId:7,available:true},{platformId:1,available:true}] },
+      { sku:'191', name:'Palito Helado Agua Limon',               type:'ITEM', platforms:[{platformId:7,available:true},{platformId:1,available:true}] },
+      { sku:'12033', name:'Torta Helada Oreo',                    type:'ITEM', platforms:[{platformId:7,available:true},{platformId:1,available:true}] },
+      { sku:'sab00002', name:'Cereza',                            type:'ITEM', platforms:[{platformId:7,available:true}] },
+      { sku:'sab00001', name:'Chocolate Blanco Oreo',             type:'ITEM', platforms:[{platformId:7,available:true}] }
+    ]
+  },
+  createdAt: '2026-12-17T12:43:41.250Z',
+  updatedAt: '2026-12-17T12:43:45.102Z',
+  response: {
+    requestId: 'd4f7b58f-3dc1-4470-9c8f-1957ec226c64',
+    branchId: 18,
+    status: 'PARTIAL_SUCCESS',
+    processedAt: '2026-12-17T12:43:45.102Z',
+    results: [
+      /* primero TODAS las de PediGrido (orden del array `platforms` del controller) */
+      { sku:'677', type:'ITEM', platformId:7, available:true, success:true },
+      { sku:'678', type:'ITEM', platformId:7, available:true, success:true },
+      { sku:'671', type:'ITEM', platformId:7, available:true, success:true },
+      { sku:'672', type:'ITEM', platformId:7, available:true, success:true },
+      { sku:'761', type:'ITEM', platformId:7, available:true, success:true },
+      { sku:'762', type:'ITEM', platformId:7, available:true, success:true },
+      { sku:'1',   type:'ITEM', platformId:7, available:true, success:true },
+      { sku:'2',   type:'ITEM', platformId:7, available:true, success:true },
+      { sku:'191', type:'ITEM', platformId:7, available:true, success:true },
+      { sku:'12033', type:'ITEM', platformId:7, available:true, success:true },
+      { sku:'sab00002', type:'ITEM', platformId:7, available:true, success:false, message:'El producto no existe' },
+      { sku:'sab00001', type:'ITEM', platformId:7, available:true, success:false, message:'El producto no existe' },
+      /* luego TODAS las de PedidosYa */
+      { sku:'671', type:'ITEM', platformId:1, available:true, success:true },
+      { sku:'672', type:'ITEM', platformId:1, available:true, success:true },
+      { sku:'761', type:'ITEM', platformId:1, available:true, success:true },
+      { sku:'762', type:'ITEM', platformId:1, available:true, success:true },
+      { sku:'1',   type:'ITEM', platformId:1, available:true, success:true },
+      { sku:'2',   type:'ITEM', platformId:1, available:true, success:true },
+      { sku:'191', type:'ITEM', platformId:1, available:true, success:true },
+      { sku:'12033', type:'ITEM', platformId:1, available:true, success:true }
+    ]
+  }
+},
+
+/* 2) UPDATE chico, PARTIAL_SUCCESS — doc real 6b22e2548d9a6283190d521b (verbatim) */
+{
+  _id: '6b22e2548d9a6283190d521b',
+  requestId: 'db5be913-a597-4a70-8a04-cb02ccc02f40',
+  branchId: 18,
+  operation: 'UPDATE',
+  request: {
+    requestId: 'db5be913-a597-4a70-8a04-cb02ccc02f40',
+    branchId: 18,
+    items: [
+      { sku:'51', name:'Palito Bombon x Unidad', type:'ITEM', platforms:[{platformId:7,available:false},{platformId:1,available:false}] },
+      { sku:'sab00002', name:'Cereza', type:'ITEM', platforms:[{platformId:7,available:false}] },
+      { sku:'sab00001', name:'Chocolate Blanco Oreo', type:'ITEM', platforms:[{platformId:7,available:false}] }
+    ]
+  },
+  createdAt: '2026-12-16T19:11:17.070Z',
+  updatedAt: '2026-12-16T19:11:18.925Z',
+  response: {
+    requestId: 'db5be913-a597-4a70-8a04-cb02ccc02f40',
+    branchId: 18,
+    status: 'PARTIAL_SUCCESS',
+    processedAt: '2026-12-16T19:11:18.925Z',
+    results: [
+      { sku:'51', type:'ITEM', platformId:7, available:false, success:true },
+      { sku:'sab00002', type:'ITEM', platformId:7, available:false, success:false, message:'El producto no existe' },
+      { sku:'sab00001', type:'ITEM', platformId:7, available:false, success:false, message:'El producto no existe' },
+      { sku:'51', type:'ITEM', platformId:1, available:false, success:true }
+    ]
+  }
+},
+
+/* 3) UPDATE, SUCCESS, un solo ítem — doc real 6b20518cac826c56856eb3ce (verbatim) */
+{
+  _id: '6b20518cac826c56856eb3ce',
+  requestId: '03ddde20-299b-4abd-ae34-1a2ae1522fbe',
+  branchId: 18,
+  operation: 'UPDATE',
+  request: {
+    requestId: '03ddde20-299b-4abd-ae34-1a2ae1522fbe',
+    branchId: 18,
+    items: [
+      { sku:'64', name:'1 Kilo', type:'ITEM', platforms:[{platformId:1,available:false}] }
+    ]
+  },
+  createdAt: '2026-12-14T20:29:01.168Z',
+  updatedAt: '2026-12-14T20:29:02.268Z',
+  response: {
+    requestId: '03ddde20-299b-4abd-ae34-1a2ae1522fbe',
+    branchId: 18,
+    status: 'SUCCESS',
+    processedAt: '2026-12-14T20:29:02.268Z',
+    results: [
+      { sku:'64', type:'ITEM', platformId:1, available:false, success:true }
+    ]
+  }
+},
+
+/* 4) SYNC con reactivaciones — doc real 6ae3a193b5935e1000c3ed6c (verbatim).
+      Ojo: branchId de nivel raíz AUSENTE y response.branchId = null, porque el
+      controller lee req.body.branchId pero el POS manda BranchId. */
+{
+  _id: '6ae3a193b5935e1000c3ed6c',
+  requestId: '36bfc83f-0650-4b5b-a124-e79270ab6f20',
+  operation: 'SYNC',
+  request: {
+    Id: '18',
+    BranchId: 18,
+    Unavailable: [
+      { Sku:'66', PlatformId:7, Type:'ITEM', UpdatedAt:'2026-10-29T19:42:09.409Z', Name:'1/4 Kilo' },
+      { Sku:'64', PlatformId:1, Type:'ITEM', UpdatedAt:'2026-10-29T19:42:09.409Z', Name:'1 Kilo' },
+      { Sku:'66', PlatformId:7, Type:'ITEM' }
+    ],
+    UpdatedAt: '2026-10-29T19:42:09.409Z',
+    requestId: '36bfc83f-0650-4b5b-a124-e79270ab6f20'
+  },
+  createdAt: '2026-10-29T19:42:11.722Z',
+  updatedAt: '2026-10-29T19:42:12.859Z',
+  response: {
+    requestId: '36bfc83f-0650-4b5b-a124-e79270ab6f20',
+    branchId: null,
+    status: 'SUCCESS',
+    processedAt: '2026-10-29T19:42:12.859Z',
+    results: [
+      { sku:'66', type:'ITEM', platformId:7, available:false, success:true },
+      { sku:'66', type:'ITEM', platformId:7, available:false, success:true },
+      /* 64 no venía en la lista de PediGrido y estaba apagado -> el SYNC lo REACTIVA */
+      { sku:'64', type:'ITEM', platformId:7, available:true,  success:true },
+      { sku:'64', type:'ITEM', platformId:1, available:false, success:true }
+    ]
+  }
+},
+
+/* 5) UPDATE rechazado con 400 — doc real 6ae3a0a9b5935e1000c3e881 (verbatim).
+      `response.error = 'Faltan datos'`, con el detalle en response.Error[]. */
+{
+  _id: '6ae3a0a9b5935e1000c3e881',
+  requestId: 'e734d533-d49f-4d2f-a835-48d5181dc6fd',
+  branchId: 18,
+  operation: 'UPDATE',
+  request: {
+    requestId: 'e734d533-d49f-4d2f-a835-48d5181dc6fd',
+    branchId: 18,
+    items: [
+      { sku:'66', name:'1/4 Kilo', type:'ITEM', platforms:[{platformId:7}] }
+    ]
+  },
+  createdAt: '2026-10-29T19:38:17.579Z',
+  updatedAt: '2026-10-29T19:38:17.711Z',
+  response: {
+    error: 'Faltan datos',
+    requestId: 'e734d533-d49f-4d2f-a835-48d5181dc6fd',
+    branchId: 18,
+    status: 'FAILED',
+    Error: [
+      { sku:'66', type:'ITEM', name:'1/4 Kilo', platforms:[{platformId:7}] }
+    ]
+  }
+},
+
+/* 6) SYNC que rompió — doc real 6ae3a16eb5935e1000c3ec9c (verbatim).
+      `response` pasa a ser un STRING. HTTP 500. Detalle sólo en logerrors. */
+{
+  _id: '6ae3a16eb5935e1000c3ec9c',
+  requestId: 'af3dba81-4636-4fcd-9152-7beb6236ca1e',
+  operation: 'SYNC',
+  request: {
+    Id: '18',
+    BranchId: 0,
+    Unavailable: [
+      { Sku:'66', PlatformId:7, Type:'ITEM', UpdatedAt:'2026-10-29T19:41:32.572Z', Name:'1/4 Kilo' },
+      { Sku:'64', PlatformId:1, Type:'ITEM', UpdatedAt:'2026-10-29T19:41:32.572Z', Name:'1 Kilo' }
+    ],
+    UpdatedAt: '2026-10-29T19:41:32.572Z',
+    requestId: 'af3dba81-4636-4fcd-9152-7beb6236ca1e'
+  },
+  createdAt: '2026-10-29T19:41:34.539Z',
+  updatedAt: '2026-10-29T19:41:34.624Z',
+  response: 'Error updating item availability. (CHECK LOGS)'
+},
+
+/* 7) UPDATE con items:[] — doc real 6ae0ee2ce2f928d84ccba3f7 (verbatim).
+      status FAILED pero results vacío: [].every() === true. 46 casos en STG. */
+{
+  _id: '6ae0ee2ce2f928d84ccba3f7',
+  requestId: '8e6f3453-56e0-453a-993a-937c56b9be6b',
+  branchId: 18,
+  operation: 'UPDATE',
+  request: { requestId:'8e6f3453-56e0-453a-993a-937c56b9be6b', branchId:18, items: [] },
+  createdAt: '2026-10-27T18:32:12.866Z',
+  updatedAt: '2026-10-27T18:32:13.027Z',
+  response: {
+    requestId: '8e6f3453-56e0-453a-993a-937c56b9be6b',
+    branchId: 18,
+    status: 'FAILED',
+    processedAt: '2026-10-27T18:32:13.027Z',
+    results: []
+  }
+},
+
+/* 8) UPDATE sin `response` — la transacción se registró y nunca se cerró.
+      Doc real 6ae3a0a0-like: 63 UPDATE + 3 SYNC en STG están así. */
+{
+  _id: '6ae3a09fb5935e1000c3e840',
+  requestId: '2f9c4b10-3e71-4a6d-9bb8-5c0a7d12ef33',
+  branchId: 18,
+  operation: 'UPDATE',
+  request: {
+    requestId: '2f9c4b10-3e71-4a6d-9bb8-5c0a7d12ef33',
+    branchId: 18,
+    items: [
+      { sku:'66', name:'1/4 Kilo', type:'ITEM', platforms:[{platformId:7,available:false},{platformId:1,available:false}] }
+    ]
+  },
+  createdAt: '2026-10-29T19:38:05.711Z',
+  updatedAt: '2026-10-29T19:38:05.711Z'
+  /* sin `response` */
+}
+];
+
+/* ======================= LÓGICA DE DERIVACIÓN =======================
+   Todo lo de acá abajo es la "traducción" del documento crudo a lo que ve
+   la persona de Atención al Cliente. Es la misma lógica que habría que
+   portar al componente Angular (ver ITEMAVAILABILITY-LOGS.md §4).
+   ================================================================== */
+
+/* Estado operativo de la transacción. 7 estados, todos derivables del log. */
+function deriveState(doc) {
+  if (doc.response === undefined || doc.response === null)
+    return { code:'NO_RESPONSE', label:'Sin respuesta', css:'badge-secondary',
+             help:'La transacción se registró al entrar pero nunca se escribió la respuesta. '+
+                  'El proceso se cortó (reinicio/timeout) o la respuesta se escribió sobre otro documento con el mismo requestId.' };
+  if (typeof doc.response === 'string')
+    return { code:'INTERNAL_ERROR', label:'Error interno', css:'badge-danger',
+             help:'El Concentrador lanzó una excepción y devolvió HTTP 500. El único texto guardado es "'+doc.response+'". '+
+                  'El detalle real está en la colección logerrors / Graylog, buscando por el requestId.' };
+  if (doc.response.error === 'Faltan datos')
+    return { code:'REJECTED', label:'Rechazada', css:'badge-danger',
+             help:'HTTP 400. El POS mandó ítems sin `sku` o con alguna plataforma sin `available`. '+
+                  'No se tocó ninguna plataforma.' };
+  const st = doc.response.status;
+  const n  = (doc.response.results || []).length;
+  if (st === 'SUCCESS')         return { code:'SUCCESS', label:'Exitosa', css:'badge-success', help:'Todas las filas dieron success = true.' };
+  if (st === 'PARTIAL_SUCCESS') return { code:'PARTIAL_SUCCESS', label:'Parcial', css:'badge-warning',
+                                         help:'Al menos una fila falló y al menos una funcionó. Abrir la fila para ver cuáles.' };
+  if (st === 'FAILED' && n === 0)
+    return { code:'NO_EFFECT', label:'Sin efecto', css:'badge-dark',
+             help:'Quedó FAILED pero sin ninguna fila de resultado: ninguna plataforma llegó a procesarse. '+
+                  'Pasa cuando el pedido viene con items vacío, o cuando la sucursal no está vinculada a la plataforma '+
+                  '(PedidosYa corta y devuelve lista vacía sin dejar rastro).' };
+  return { code:'FAILED', label:'Fallida', css:'badge-danger', help:'Todas las filas dieron success = false.' };
+}
+
+/* Los pares (ítem × plataforma) que el POS PIDIÓ. Sirve para detectar los que
+   nunca generaron fila de resultado. Se deriva de request, no está guardado. */
+function derivePairsRequested(doc) {
+  const out = [];
+  const r = doc.request || {};
+  if (Array.isArray(r.items)) {                        // UPDATE
+    r.items.forEach(it => (it.platforms || []).forEach(p =>
+      out.push({ sku: it.sku, name: it.name, type: it.type, platformId: p.platformId, available: p.available })));
+  } else if (Array.isArray(r.Unavailable)) {           // SYNC
+    r.Unavailable.forEach(it =>
+      out.push({ sku: it.Sku, name: it.Name, type: it.Type, platformId: it.PlatformId, available: false }));
+  }
+  return out;
+}
+
+/* Diccionario sku -> nombre, para poder mostrar el nombre del producto en las
+   filas de detalle (response.results[] NO trae el nombre). */
+function deriveNameBySku(doc) {
+  const map = {};
+  derivePairsRequested(doc).forEach(p => { if (p.sku && p.name) map[String(p.sku)] = p.name; });
+  return map;
+}
+
+/* Fila maestra: todo lo que se muestra en la grilla principal. */
+function deriveRow(doc) {
+  const state   = deriveState(doc);
+  const results = (doc.response && typeof doc.response === 'object' && doc.response.results) || [];
+  const names   = deriveNameBySku(doc);
+  const pairs   = derivePairsRequested(doc);
+
+  /* branchId: el UPDATE lo guarda en la raíz; el SYNC lo pierde (BranchId vs branchId) */
+  const branchId = doc.branchId
+      ?? doc.request?.branchId
+      ?? doc.request?.BranchId
+      ?? null;
+
+  const byPlatform = {};
+  results.forEach(r => {
+    const k = r.platformId;
+    byPlatform[k] = byPlatform[k] || { total:0, ok:0, err:0 };
+    byPlatform[k].total++;
+    r.success === false ? byPlatform[k].err++ : byPlatform[k].ok++;
+  });
+
+  /* pares pedidos que no aparecen en results -> no se sabe qué pasó con ellos */
+  const seen = new Set(results.map(r => r.platformId + '|' + r.sku));
+  const missing = pairs.filter(p => !seen.has(p.platformId + '|' + p.sku));
+
+  /* NOTA: no se expone "duración". El log NO guarda ese dato; sólo se podría
+     derivar como processedAt - createdAt. Si en algún momento se quiere mostrar,
+     es ese cálculo — pero es un derivado, no un campo del log. */
+
+  return {
+    doc, state, results, names, pairs, missing, byPlatform, branchId,
+    itemsRequested : doc.request?.items?.length ?? doc.request?.Unavailable?.length ?? 0,
+    pairsRequested : pairs.length,
+    ok  : results.filter(r => r.success !== false).length,
+    err : results.filter(r => r.success === false).length,
+    expanded: false
+  };
+}
+
+/* ============================== RENDER ============================== */
+const $ = id => document.getElementById(id);
+
+/* El log guarda UTC. El BackOffice muestra hora local de la sucursal; acá se usa
+   Argentina (UTC-3), igual que hace openClosedLogs con el `tzo` del país. */
+function fmtDate(iso, withMs) {
+  if (!iso) return '-';
+  const d = new Date(new Date(iso).getTime() - 3*60*60*1000).toISOString();
+  return d.slice(0,10) + ' - ' + d.slice(11, withMs ? 23 : 19);
+}
+function platChip(id) {
+  const css = PLATFORM_CSS[id] || 'chip-unk';
+  return '<span class="chip ' + css + '">' + (PLATFORMS[id] || ('ID ' + id)) + '</span>';
+}
+function actionLabel(available) {
+  if (available === true)  return '<span class="badge badge-success">Prender</span>';
+  if (available === false) return '<span class="badge badge-secondary">Apagar</span>';
+  return '<span class="badge badge-light">sin dato</span>';
+}
+function esc(s){ return String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+let ROWS = [], FILTERED = [], PAGE = 1, SIZE = 10;
+
+function buildMasterRow(row, idx) {
+  const d = row.doc;
+
+  /* sólo el nombre de la plataforma, en una sola línea */
+  const ids = Object.keys(row.byPlatform).sort((a,b) => b - a);
+  const plats = ids.length ? ids.map(k => platChip(+k)).join('')
+                           : '<span class="text-secondary">—</span>';
+
+  return '' +
+  '<tr class="text-white row-master" data-idx="' + idx + '">' +
+    '<td class="nowrap"><span class="fa pr-1 ' + (row.expanded ? 'fa-caret-down' : 'fa-caret-right') + '"></span>' +
+        fmtDate(d.createdAt) + '</td>' +
+    '<td><span class="badge ' + (d.operation === 'SYNC' ? 'badge-info' : 'badge-light') + '">' + esc(d.operation) + '</span></td>' +
+    '<td><strong class="text-primary">' + (row.branchId ?? '<span class="text-secondary">s/d</span>') + '</strong></td>' +
+    '<td class="cell-plats">' + plats + '</td>' +
+    '<td class="nowrap"><span class="text-success"><b>' + row.ok + '</b></span> / ' +
+        '<span class="' + (row.err ? 'text-danger' : 'text-secondary') + '"><b>' + row.err + '</b></span></td>' +
+    '<td><span class="badge ' + row.state.css + '">' + row.state.label + '</span></td>' +
+    '<td class="mono text-truncate req-id" data-copy="' + esc(d.requestId) + '" title="' + esc(d.requestId) + ' (clic para copiar)">' +
+        esc(String(d.requestId).slice(0,13)) + '…</td>' +
+  '</tr>';
+}
+
+function buildDetail(row) {
+  const d = row.doc;
+  let html = '';
+
+  /* --- banda de diagnóstico para los estados que no traen results --- */
+  const alertCss = { NO_RESPONSE:'alert-secondary', INTERNAL_ERROR:'alert-danger',
+                     REJECTED:'alert-danger', NO_EFFECT:'alert-warning' }[row.state.code];
+  if (alertCss) {
+    html += '<tr class="row-detail"><td colspan="7" class="text-left">' +
+            '<div class="alert ' + alertCss + '"><b>' + row.state.label + '.</b> ' + row.state.help + '</div>';
+    if (row.state.code === 'REJECTED' && Array.isArray(d.response.Error)) {
+      html += '<div class="text-dark"><b>Ítems que el Concentrador rechazó (response.Error):</b><ul style="margin:.3rem 0">';
+      d.response.Error.forEach(e => {
+        const falt = [];
+        if (!e.sku) falt.push('falta <span class="mono">sku</span>');
+        (e.platforms || []).forEach(p => {
+          if (p.available === undefined) falt.push('falta <span class="mono">available</span> en ' + (PLATFORMS[p.platformId] || p.platformId));
+        });
+        html += '<li>' + esc(e.name || '(sin nombre)') + ' <span class="mono">[' + esc(e.sku || 'sin sku') + ']</span> — ' +
+                (falt.join(', ') || 'datos incompletos') + '</li>';
+      });
+      html += '</ul></div>';
+    }
+    html += '</td></tr>';
+  }
+
+  /* En las rechazadas (400) el detalle ya lo dio la banda de arriba: no tiene
+     sentido repetir los mismos ítems como "sin registro". */
+  const ghosts = row.state.code === 'REJECTED' ? [] : row.missing;
+
+  /* --- cabecera de la sub-grilla --- */
+  if (row.results.length || ghosts.length) {
+    html += '<tr class="row-detail-head">' +
+      '<td>SKU</td><td class="text-left">Producto</td><td>Tipo</td><td>Plataforma</td>' +
+      '<td>Acción</td><td>Resultado</td><td class="text-left">Detalle</td></tr>';
+  }
+
+  /* --- una fila por ítem y por plataforma (response.results[]) --- */
+  row.results.forEach(r => {
+    const bad = r.success === false;
+    html += '<tr class="row-detail' + (bad ? ' err' : '') + '">' +
+      '<td class="mono">' + esc(r.sku ?? '—') + '</td>' +
+      '<td class="text-left text-dark">' + esc(row.names[String(r.sku)] || '—') + '</td>' +
+      '<td class="text-muted">' + esc(r.type ?? '—') + '</td>' +
+      '<td>' + platChip(r.platformId) + '</td>' +
+      '<td>' + actionLabel(r.available) + '</td>' +
+      '<td><span class="badge ' + (bad ? 'badge-danger' : 'badge-success') + '">' + (bad ? 'Falló' : 'OK') + '</span></td>' +
+      '<td class="text-left ' + (bad ? 'text-danger' : 'text-muted') + '">' +
+          (r.message ? esc(r.message) : (bad ? 'Sin mensaje devuelto por la plataforma' : 'Aplicado en la plataforma')) +
+      '</td></tr>';
+  });
+
+  /* --- pares pedidos que no dejaron fila: el agujero de trazabilidad --- */
+  ghosts.forEach(p => {
+    html += '<tr class="row-detail ghost">' +
+      '<td class="mono">' + esc(p.sku ?? '—') + '</td>' +
+      '<td class="text-left text-dark">' + esc(p.name || '—') + '</td>' +
+      '<td class="text-muted">' + esc(p.type ?? '—') + '</td>' +
+      '<td>' + platChip(p.platformId) + '</td>' +
+      '<td>' + actionLabel(p.available) + '</td>' +
+      '<td><span class="badge badge-warning">Sin registro</span></td>' +
+      '<td class="text-left" style="color:#856404">' +
+        'El POS lo pidió pero el log no tiene fila de resultado para esta plataforma. ' +
+        'No se puede afirmar si se aplicó. <span class="derived">(derivado de request vs response)</span>' +
+      '</td></tr>';
+  });
+
+  /* --- pie: trazabilidad para escalar el caso --- */
+  html += '<tr class="row-detail"><td colspan="7" class="text-left">' +
+    '<div class="text-muted" style="padding:.1rem 0">' +
+      '<b>Para escalar:</b> requestId <span class="mono">' + esc(d.requestId) + '</span> · ' +
+      'documento <span class="mono">' + esc(d._id) + '</span> · ' +
+      'alta <span class="mono">' + fmtDate(d.createdAt, true) + '</span>' +
+      (d.response && d.response.processedAt ? ' · cierre <span class="mono">' + fmtDate(d.response.processedAt, true) + '</span>' : '') +
+      ' · <span class="derived">' + row.pairsRequested + ' pares pedidos</span> vs ' + row.results.length + ' filas registradas' +
+    '</div></td></tr>';
+
+  return html;
+}
+
+function render() {
+  const start = (PAGE - 1) * SIZE;
+  const page  = FILTERED.slice(start, start + SIZE);
+
+  $('total').textContent = FILTERED.length;
+
+  let html = '';
+  if (!page.length) {
+    html = '<tr><td class="text-center text-white" colspan="7">' +
+           '<i class="fa fa-exclamation-circle"></i> Sin datos...</td></tr>';
+  } else {
+    page.forEach((row, i) => {
+      html += buildMasterRow(row, start + i);
+      if (row.expanded) html += buildDetail(row);
+    });
+  }
+  $('tbody').innerHTML = html;
+
+  const pages = Math.ceil(FILTERED.length / SIZE);
+  const pager = pages > 1 ? buildPager(pages) : '';
+  $('pagerTop').innerHTML = pager;
+  $('pagerBottom').innerHTML = pager;
+
+  document.querySelectorAll('.row-master').forEach(tr => {
+    tr.addEventListener('click', e => {
+      if (e.target.classList.contains('req-id')) {
+        copy(e.target.dataset.copy); return;
+      }
+      const r = FILTERED[+tr.dataset.idx];
+      r.expanded = !r.expanded;
+      render();
+    });
+  });
+  document.querySelectorAll('.page-link').forEach(a => {
+    a.addEventListener('click', () => { PAGE = +a.dataset.p; render(); window.scrollTo(0,0); });
+  });
+}
+
+function buildPager(pages) {
+  let h = '<ul class="pagination">';
+  h += '<li class="page-item' + (PAGE === 1 ? ' disabled' : '') + '"><a class="page-link" data-p="' + (PAGE-1) + '">«</a></li>';
+  for (let i = 1; i <= pages; i++)
+    h += '<li class="page-item' + (i === PAGE ? ' active' : '') + '"><a class="page-link" data-p="' + i + '">' + i + '</a></li>';
+  h += '<li class="page-item' + (PAGE === pages ? ' disabled' : '') + '"><a class="page-link" data-p="' + (PAGE+1) + '">»</a></li>';
+  return h + '</ul>';
+}
+
+function copy(txt) {
+  navigator.clipboard?.writeText(txt);
+  const t = $('toast'); t.textContent = 'RequestId copiado: ' + txt;
+  t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 1600);
+}
+
+/* ============================== FILTROS ============================== */
+function selectedPlatforms() {
+  return Array.from(document.querySelectorAll('.fplat:checked')).map(c => +c.value);
+}
+
+function applyFilters() {
+  const from = $('dateFrom').value, to = $('dateTo').value;
+  const branch = $('fBranch').value.trim();
+  const plats  = selectedPlatforms();
+  const op     = $('fOperation').value;
+  const state  = $('fState').value;
+  const itemRes= $('fItemResult').value;
+  const action = $('fAction').value;
+  const sku    = $('fSku').value.trim().toLowerCase();
+  const reqId  = $('fRequestId').value.trim().toLowerCase();
+
+  FILTERED = ROWS.filter(r => {
+    const d = r.doc;
+    const day = new Date(new Date(d.createdAt).getTime() - 3*60*60*1000).toISOString().slice(0,10);
+    if (from && day < from) return false;
+    if (to   && day > to)   return false;
+    if (branch && String(r.branchId) !== branch) return false;
+    if (op && d.operation !== op) return false;
+    if (state && r.state.code !== state) return false;
+    if (reqId && !String(d.requestId).toLowerCase().includes(reqId)) return false;
+
+    /* filtros que miran las filas de detalle */
+    const rows = r.results;
+    if (plats.length < 2) {
+      const hit = rows.some(x => plats.includes(x.platformId)) ||
+                  r.pairs.some(x => plats.includes(x.platformId));
+      if (!hit) return false;
+    }
+    if (itemRes === 'false' && r.err === 0) return false;
+    if (itemRes === 'true'  && r.ok  === 0) return false;
+    if (action === 'on'  && !rows.some(x => x.available === true)  && !r.pairs.some(x => x.available === true))  return false;
+    if (action === 'off' && !rows.some(x => x.available === false) && !r.pairs.some(x => x.available === false)) return false;
+    if (sku) {
+      const hit = rows.some(x => String(x.sku ?? '').toLowerCase().includes(sku)) ||
+                  r.pairs.some(x => String(x.sku ?? '').toLowerCase().includes(sku) ||
+                                    String(x.name ?? '').toLowerCase().includes(sku));
+      if (!hit) return false;
+    }
+    return true;
+  });
+  PAGE = 1;
+  render();
+}
+
+/* ============================== INIT ============================== */
+function init() {
+  ROWS = DATA.map(deriveRow).sort((a,b) => new Date(b.doc.createdAt) - new Date(a.doc.createdAt));
+
+  /* rango por defecto: últimos 7 días, igual que openClosedLogs.
+     Como los datos de ejemplo son de oct-dic 2026, se abre el rango para que se vean. */
+  $('dateTo').value   = '2026-12-31';
+  $('dateFrom').value = '2026-10-01';
+
+  $('btnSearch').addEventListener('click', () => {
+    $('results').classList.add('d-none'); $('loading').classList.remove('d-none');
+    setTimeout(() => { $('loading').classList.add('d-none'); $('results').classList.remove('d-none'); applyFilters(); }, 350);
+  });
+  $('btnClear').addEventListener('click', () => {
+    ['fBranch','fSku','fRequestId'].forEach(i => $(i).value = '');
+    ['fOperation','fState','fItemResult','fAction'].forEach(i => $(i).value = '');
+    document.querySelectorAll('.fplat, #pAll').forEach(c => c.checked = true);
+    $('ddPlatLabel').textContent = 'Todas las Plataformas';
+    $('dateTo').value = '2026-12-31'; $('dateFrom').value = '2026-10-01';
+    applyFilters();
+  });
+
+  $('ddPlatBtn').addEventListener('click', e => {
+    e.stopPropagation(); $('ddPlatMenu').classList.toggle('show');
+  });
+  $('ddPlatMenu').addEventListener('click', e => e.stopPropagation());
+  document.addEventListener('click', () => $('ddPlatMenu').classList.remove('show'));
+  $('pAll').addEventListener('change', e => {
+    document.querySelectorAll('.fplat').forEach(c => c.checked = e.target.checked);
+    syncPlatLabel();
+  });
+  document.querySelectorAll('.fplat').forEach(c => c.addEventListener('change', syncPlatLabel));
+
+  applyFilters();
+}
+function syncPlatLabel() {
+  const sel = selectedPlatforms();
+  $('pAll').checked = sel.length === 2;
+  $('ddPlatLabel').textContent = sel.length === 2 ? 'Todas las Plataformas'
+      : sel.length === 0 ? 'Ninguna' : sel.map(p => PLATFORMS[p]).join(', ');
+}
+
+init();
+</script>
+</body>
+</html>

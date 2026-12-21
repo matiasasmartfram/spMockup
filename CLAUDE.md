@@ -143,6 +143,7 @@ Las secciones (`<details>`) se ordenan **alfabéticamente** de arriba a abajo.
 
 ### MockUps Backoffice
 - `mockup_backoffice_checkin-schedule.html` → Check-in Schedule
+- `mockup_backoffice_itemavailabilitylogs.html` → Item Availability Logs
 - `mockup_backoffice_openCloseLogsStatus.html` → Open Close Logs Status
 - `mockup_backoffice_openclose_sucursal.html` → Open Close Sucursal
 - `mockup_backoffice_order.detaisl.html` → Order Details *(typo en el nombre del archivo)*
