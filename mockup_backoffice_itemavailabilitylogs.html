@@ -732,8 +732,6 @@ function deriveRow(doc) {
 
   return {
     doc, state, results, names, pairs, missing, byPlatform, branchId,
-    itemsRequested : doc.request?.items?.length ?? doc.request?.Unavailable?.length ?? 0,
-    pairsRequested : pairs.length,
     ok  : results.filter(r => r.success !== false).length,
     err : results.filter(r => r.success === false).length,
     expanded: false
@@ -852,16 +850,6 @@ function buildDetail(row) {
         'No se puede afirmar si se aplicó. <span class="derived">(derivado de request vs response)</span>' +
       '</td></tr>';
   });
-
-  /* --- pie: trazabilidad para escalar el caso --- */
-  html += '<tr class="row-detail"><td colspan="7" class="text-left">' +
-    '<div class="text-muted" style="padding:.1rem 0">' +
-      '<b>Para escalar:</b> requestId <span class="mono">' + esc(d.requestId) + '</span> · ' +
-      'documento <span class="mono">' + esc(d._id) + '</span> · ' +
-      'alta <span class="mono">' + fmtDate(d.createdAt, true) + '</span>' +
-      (d.response && d.response.processedAt ? ' · cierre <span class="mono">' + fmtDate(d.response.processedAt, true) + '</span>' : '') +
-      ' · <span class="derived">' + row.pairsRequested + ' pares pedidos</span> vs ' + row.results.length + ' filas registradas' +
-    '</div></td></tr>';
 
   return html;
 }
