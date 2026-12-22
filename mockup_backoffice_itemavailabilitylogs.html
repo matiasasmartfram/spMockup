@@ -166,7 +166,7 @@ select.form-control-sm{height:calc(1.5em + .5rem + 2px)}
 .chip{display:inline-block;padding:.1em .4em;border-radius:.25rem;font-size:70%;font-weight:700;
   margin:0 2px 0 0;white-space:nowrap;vertical-align:middle}
 .results-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.35rem}
-.chip-pg{background:#ffe0b2;color:#8a4b00}      /* PediGrido */
+.chip-pg{background:#cfe8fb;color:#0b5c8a}      /* PediGrido */
 .chip-py{background:#ffcdd2;color:#9c1f2b}      /* PedidosYa */
 .chip-unk{background:#e0e0e0;color:#424242}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:88%}
@@ -286,35 +286,6 @@ select.form-control-sm{height:calc(1.5em + .5rem + 2px)}
 
         <div class="row pt-3">
           <div class="col-2">
-            <label>Estado de la transacción:</label>
-            <select class="form-control form-control-sm" id="fState">
-              <option value="">Todos</option>
-              <option value="SUCCESS">Exitosa</option>
-              <option value="PARTIAL_SUCCESS">Parcial</option>
-              <option value="FAILED">Fallida</option>
-              <option value="NO_EFFECT">Sin efecto (0 ítems)</option>
-              <option value="REJECTED">Rechazada (faltan datos)</option>
-              <option value="INTERNAL_ERROR">Error interno</option>
-              <option value="NO_RESPONSE">Sin respuesta</option>
-            </select>
-          </div>
-          <div class="col-2">
-            <label>Resultado por ítem:</label>
-            <select class="form-control form-control-sm" id="fItemResult">
-              <option value="">Todos</option>
-              <option value="false">Solo ítems con error</option>
-              <option value="true">Solo ítems OK</option>
-            </select>
-          </div>
-          <div class="col-2">
-            <label>Acción:</label>
-            <select class="form-control form-control-sm" id="fAction">
-              <option value="">Todas</option>
-              <option value="on">Prender (available = true)</option>
-              <option value="off">Apagar (available = false)</option>
-            </select>
-          </div>
-          <div class="col-2">
             <label>SKU:</label>
             <input class="form-control form-control-sm" id="fSku" type="text" placeholder="SKU del ítem">
           </div>
@@ -351,13 +322,13 @@ select.form-control-sm{height:calc(1.5em + .5rem + 2px)}
             <table class="table bg-dark table-hover text-center">
               <thead>
                 <tr>
+                  <th class="text-white" style="width:18%">RequestId</th>
                   <th class="text-white" style="width:17%">Fecha/Hora</th>
                   <th class="text-white" style="width:10%">Operación</th>
                   <th class="text-white" style="width:9%">Sucursal</th>
-                  <th class="text-white" style="width:22%">Plataformas</th>
-                  <th class="text-white" style="width:11%">OK / Error</th>
+                  <th class="text-white" style="width:21%">Plataformas</th>
+                  <th class="text-white" style="width:10%">OK / Error</th>
                   <th class="text-white" style="width:15%">Estado</th>
-                  <th class="text-white" style="width:16%">RequestId</th>
                 </tr>
               </thead>
               <tbody id="tbody"></tbody>
@@ -772,15 +743,15 @@ function buildMasterRow(row, idx) {
   return '' +
   '<tr class="text-white row-master" data-idx="' + idx + '">' +
     '<td class="nowrap"><span class="fa pr-1 ' + (row.expanded ? 'fa-caret-down' : 'fa-caret-right') + '"></span>' +
-        fmtDate(d.createdAt) + '</td>' +
+        '<span class="mono req-id" data-copy="' + esc(d.requestId) + '" title="' + esc(d.requestId) + ' (clic para copiar)">' +
+        esc(String(d.requestId).slice(0,13)) + '…</span></td>' +
+    '<td class="nowrap">' + fmtDate(d.createdAt) + '</td>' +
     '<td><span class="badge ' + (d.operation === 'SYNC' ? 'badge-info' : 'badge-light') + '">' + esc(d.operation) + '</span></td>' +
     '<td><strong class="text-primary">' + (row.branchId ?? '<span class="text-secondary">s/d</span>') + '</strong></td>' +
     '<td class="cell-plats">' + plats + '</td>' +
     '<td class="nowrap"><span class="text-success"><b>' + row.ok + '</b></span> / ' +
         '<span class="' + (row.err ? 'text-danger' : 'text-secondary') + '"><b>' + row.err + '</b></span></td>' +
     '<td><span class="badge ' + row.state.css + '">' + row.state.label + '</span></td>' +
-    '<td class="mono text-truncate req-id" data-copy="' + esc(d.requestId) + '" title="' + esc(d.requestId) + ' (clic para copiar)">' +
-        esc(String(d.requestId).slice(0,13)) + '…</td>' +
   '</tr>';
 }
 
@@ -789,7 +760,9 @@ function buildDetail(row) {
   let html = '';
 
   /* --- banda de diagnóstico para los estados que no traen results --- */
-  const alertCss = { NO_RESPONSE:'alert-secondary', INTERNAL_ERROR:'alert-danger',
+  /* INTERNAL_ERROR no lleva banda: el texto que guarda el log es puramente
+     técnico y no le dice nada útil a Atención al Cliente. */
+  const alertCss = { NO_RESPONSE:'alert-secondary',
                      REJECTED:'alert-danger', NO_EFFECT:'alert-warning' }[row.state.code];
   if (alertCss) {
     html += '<tr class="row-detail"><td colspan="7" class="text-left">' +
@@ -817,8 +790,8 @@ function buildDetail(row) {
   /* --- cabecera de la sub-grilla --- */
   if (row.results.length || ghosts.length) {
     html += '<tr class="row-detail-head">' +
-      '<td>SKU</td><td class="text-left">Producto</td><td>Tipo</td><td>Plataforma</td>' +
-      '<td>Acción</td><td>Resultado</td><td class="text-left">Detalle</td></tr>';
+      '<td>SKU</td><td class="text-left">Producto</td><td>Plataforma</td>' +
+      '<td>Acción</td><td>Resultado</td><td colspan="2" class="text-left">Detalle</td></tr>';
   }
 
   /* --- una fila por ítem y por plataforma (response.results[]) --- */
@@ -827,11 +800,10 @@ function buildDetail(row) {
     html += '<tr class="row-detail' + (bad ? ' err' : '') + '">' +
       '<td class="mono">' + esc(r.sku ?? '—') + '</td>' +
       '<td class="text-left text-dark">' + esc(row.names[String(r.sku)] || '—') + '</td>' +
-      '<td class="text-muted">' + esc(r.type ?? '—') + '</td>' +
       '<td>' + platChip(r.platformId) + '</td>' +
       '<td>' + actionLabel(r.available) + '</td>' +
       '<td><span class="badge ' + (bad ? 'badge-danger' : 'badge-success') + '">' + (bad ? 'Falló' : 'OK') + '</span></td>' +
-      '<td class="text-left ' + (bad ? 'text-danger' : 'text-muted') + '">' +
+      '<td colspan="2" class="text-left ' + (bad ? 'text-danger' : 'text-muted') + '">' +
           (r.message ? esc(r.message) : (bad ? 'Sin mensaje devuelto por la plataforma' : 'Aplicado en la plataforma')) +
       '</td></tr>';
   });
@@ -841,11 +813,10 @@ function buildDetail(row) {
     html += '<tr class="row-detail ghost">' +
       '<td class="mono">' + esc(p.sku ?? '—') + '</td>' +
       '<td class="text-left text-dark">' + esc(p.name || '—') + '</td>' +
-      '<td class="text-muted">' + esc(p.type ?? '—') + '</td>' +
       '<td>' + platChip(p.platformId) + '</td>' +
       '<td>' + actionLabel(p.available) + '</td>' +
       '<td><span class="badge badge-warning">Sin registro</span></td>' +
-      '<td class="text-left" style="color:#856404">' +
+      '<td colspan="2" class="text-left" style="color:#856404">' +
         'El POS lo pidió pero el log no tiene fila de resultado para esta plataforma. ' +
         'No se puede afirmar si se aplicó. <span class="derived">(derivado de request vs response)</span>' +
       '</td></tr>';
@@ -917,9 +888,6 @@ function applyFilters() {
   const branch = $('fBranch').value.trim();
   const plats  = selectedPlatforms();
   const op     = $('fOperation').value;
-  const state  = $('fState').value;
-  const itemRes= $('fItemResult').value;
-  const action = $('fAction').value;
   const sku    = $('fSku').value.trim().toLowerCase();
   const reqId  = $('fRequestId').value.trim().toLowerCase();
 
@@ -930,7 +898,6 @@ function applyFilters() {
     if (to   && day > to)   return false;
     if (branch && String(r.branchId) !== branch) return false;
     if (op && d.operation !== op) return false;
-    if (state && r.state.code !== state) return false;
     if (reqId && !String(d.requestId).toLowerCase().includes(reqId)) return false;
 
     /* filtros que miran las filas de detalle */
@@ -940,10 +907,6 @@ function applyFilters() {
                   r.pairs.some(x => plats.includes(x.platformId));
       if (!hit) return false;
     }
-    if (itemRes === 'false' && r.err === 0) return false;
-    if (itemRes === 'true'  && r.ok  === 0) return false;
-    if (action === 'on'  && !rows.some(x => x.available === true)  && !r.pairs.some(x => x.available === true))  return false;
-    if (action === 'off' && !rows.some(x => x.available === false) && !r.pairs.some(x => x.available === false)) return false;
     if (sku) {
       const hit = rows.some(x => String(x.sku ?? '').toLowerCase().includes(sku)) ||
                   r.pairs.some(x => String(x.sku ?? '').toLowerCase().includes(sku) ||
@@ -971,7 +934,7 @@ function init() {
   });
   $('btnClear').addEventListener('click', () => {
     ['fBranch','fSku','fRequestId'].forEach(i => $(i).value = '');
-    ['fOperation','fState','fItemResult','fAction'].forEach(i => $(i).value = '');
+    $('fOperation').value = '';
     document.querySelectorAll('.fplat, #pAll').forEach(c => c.checked = true);
     $('ddPlatLabel').textContent = 'Todas las Plataformas';
     $('dateTo').value = '2026-12-31'; $('dateFrom').value = '2026-10-01';
